@@ -1,14 +1,20 @@
 CC=cc
 CFLAGS=-Wall -Wextra -O2
 
-all: server client
+SRCDIR=src
+BINDIR=bin
 
-server: server.c framing.c protocol.c
-	$(CC) $(CFLAGS) -o server server.c framing.c protocol.c
+all: $(BINDIR) $(BINDIR)/server $(BINDIR)/client
 
-client: client.c framing.c protocol.c
-	$(CC) $(CFLAGS) -o client client.c framing.c protocol.c
+$(BINDIR):
+	mkdir -p $(BINDIR)
+
+$(BINDIR)/server: $(SRCDIR)/server.c $(SRCDIR)/framing.c $(SRCDIR)/protocol.c
+	$(CC) $(CFLAGS) -o $(BINDIR)/server $(SRCDIR)/server.c $(SRCDIR)/framing.c $(SRCDIR)/protocol.c
+
+$(BINDIR)/client: $(SRCDIR)/client.c $(SRCDIR)/framing.c $(SRCDIR)/protocol.c
+	$(CC) $(CFLAGS) -o $(BINDIR)/client $(SRCDIR)/client.c $(SRCDIR)/framing.c $(SRCDIR)/protocol.c
 
 clean:
-	rm -f server client rpc.sock
+	rm -rf $(BINDIR) rpc.sock
 
